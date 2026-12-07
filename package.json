@@ -1,0 +1,34 @@
+{
+  "name": "fathom-circuit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/unit/*.test.ts",
+    "test:browser": "playwright test",
+    "profile": "node tests/browser/profile.mjs",
+    "capture": "node scripts/capture.mjs",
+    "brand:mark": "node scripts/brand-mark.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "9.39.5",
+    "@playwright/test": "1.65.2",
+    "@types/node": "22.20.7",
+    "eslint": "9.39.5",
+    "prettier": "3.10.2",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0",
+    "vite": "8.4.1"
+  }
+}

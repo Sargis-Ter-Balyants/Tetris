@@ -1,42 +1,326 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tetris</title>
-    <link rel="stylesheet" href="main.css">
-</head>
-<body>
-    <div id="doesnt_work_on_mobile">
-        Tetris doesnt work on mobile devices!!!
-    </div>
-
-    <img id="arrow_keys" src="./assets/arrow_keys.png" alt="">
-
-    <button id="start">START</button>
-    <button id="reset">RESET</button>
-
-    <div class="container">
-        <div id="main_body">
-            <div id="click_to_start">...Click To Start...</div>
-            <div id="screen">
-                <div id="tetris"></div>
-            </div>
+<!doctype html>
+<html lang="en" data-theme="neon" data-view="cabinet">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0913" />
+    <title>Fathom Circuit | Falling-block arcade</title>
+    <meta
+      name="description"
+      content="Stack, clear, and chain your way through four modes in Fathom Circuit, an original neon falling-block arcade game."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Fathom Circuit" />
+    <meta
+      property="og:description"
+      content="Clear rows. Chain relays. Chase your personal best in four falling-block modes."
+    />
+    <meta property="og:image" content="./brand/social-preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Fathom Circuit gameplay with a neon cabinet and colorful blocks on a dark grid."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="./brand/favicon.png" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <img src="./brand/circuit-mark.png" width="40" height="40" alt="" />
+          <div>
+            <h1>Fathom Circuit</h1>
+            <p>Falling-block arcade</p>
+          </div>
         </div>
-    </div>
+        <div class="toolbar">
+          <div class="view-switch" role="group" aria-label="Game view">
+            <button id="view-cabinet" type="button" aria-pressed="true">
+              <span aria-hidden="true">▣</span> Cabinet
+            </button>
+            <button id="view-focus" type="button" aria-pressed="false">
+              <span aria-hidden="true">⌗</span> Focus
+            </button>
+          </div>
+          <button class="settings-button" id="settings-open" type="button" aria-label="Settings">
+            <span class="gear" aria-hidden="true">⚙</span
+            ><span class="settings-label">Settings</span>
+          </button>
+        </div>
+      </div>
+    </header>
 
-    <div id="left_control">
-        <img class="control_images" id="left_red_ball" src="./assets/red_ball.png" alt="">
-        <img class="control_images" id="left_stick" src="./assets/stick.png" alt="">
-    </div>
+    <main class="arcade">
+      <aside class="mode-rail" aria-label="Game modes and records">
+        <section class="panel mode-panel" aria-labelledby="modes-heading">
+          <h2 id="modes-heading" class="panel-title">
+            <span class="section-mark" aria-hidden="true"></span> Game modes
+          </h2>
+          <div id="mode-list" class="mode-list" role="group" aria-label="Select a game mode"></div>
+        </section>
 
-    <div id="right_control">
-        <img class="control_images" id="right_red_ball" src="./assets/red_ball.png" alt="">
-        <img class="control_images" id="right_stick" src="./assets/stick.png" alt="">
-    </div>
+        <section class="panel record-panel" aria-labelledby="records-heading">
+          <h2 id="records-heading" class="panel-title">
+            <span class="section-mark pink" aria-hidden="true"></span> Personal best
+          </h2>
+          <div class="record-main">
+            <p id="record-label">High score</p>
+            <strong id="record-value">—</strong>
+          </div>
+          <dl class="mini-records">
+            <div>
+              <dt>Most lines</dt>
+              <dd id="record-lines">—</dd>
+            </div>
+            <div>
+              <dt>Best combo</dt>
+              <dd id="record-combo">—</dd>
+            </div>
+            <div>
+              <dt>Runs played</dt>
+              <dd id="record-runs">0</dd>
+            </div>
+          </dl>
+          <button id="records-open" class="text-button" type="button">
+            View statistics <span aria-hidden="true">↗</span>
+          </button>
+        </section>
+      </aside>
 
-    
-    <script src="app.js"></script>
-</body>
+      <section class="cabinet" aria-label="Arcade playfield">
+        <div class="cabinet-inner">
+          <div class="cabinet-top">
+            <div class="cabinet-label">
+              <span class="status-light" aria-hidden="true"></span><span>PLAYFIELD</span>
+            </div>
+            <span class="cabinet-state" id="cabinet-state">STANDBY</span>
+          </div>
+          <div class="bezel">
+            <div class="board-frame">
+              <canvas
+                id="board"
+                role="img"
+                tabindex="-1"
+                aria-label="Fathom Circuit 12 column by 22 row playfield"
+              ></canvas>
+              <div class="scanlines" aria-hidden="true"></div>
+              <div class="feedback" id="feedback" aria-hidden="true" hidden></div>
+              <div id="cover" class="cover">
+                <div class="cover-content">
+                  <img
+                    id="cover-mark"
+                    src="./brand/circuit-mark.png"
+                    width="57"
+                    height="57"
+                    alt=""
+                  />
+                  <p id="cover-mode" class="cover-mode">Classic mode</p>
+                  <h2 id="cover-title">Ready to play?</h2>
+                  <p id="cover-copy">Clear rows and chase a high score as the circuit speeds up.</p>
+                  <button id="cover-action" class="primary-button" type="button">
+                    <span aria-hidden="true">▶</span
+                    ><span id="cover-action-label">Play Classic</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="command-bar">
+            <button class="deck-action" id="pause" type="button" disabled>
+              <span class="pause-icon" aria-hidden="true">Ⅱ</span>
+              <span id="pause-label">Pause</span>
+            </button>
+            <span class="cabinet-vents" aria-hidden="true"></span>
+            <button class="deck-action" id="restart" type="button" disabled>
+              <span aria-hidden="true">↻</span> Restart
+            </button>
+          </div>
+          <div class="control-deck" role="group" aria-label="Gameplay buttons">
+            <div class="deck-group direction-group">
+              <button type="button" data-action="left" aria-label="Move left" title="Move left">
+                ←
+              </button>
+              <button type="button" data-action="soft" aria-label="Soft drop" title="Soft drop">
+                ↓
+              </button>
+              <button type="button" data-action="right" aria-label="Move right" title="Move right">
+                →
+              </button>
+            </div>
+            <div class="deck-group rotation-group">
+              <button
+                type="button"
+                data-action="ccw"
+                aria-label="Rotate counterclockwise"
+                title="Rotate counterclockwise"
+              >
+                ↶
+              </button>
+              <button
+                type="button"
+                data-action="cw"
+                aria-label="Rotate clockwise"
+                title="Rotate clockwise"
+              >
+                ↷
+              </button>
+            </div>
+            <div class="deck-group drop-group">
+              <button type="button" data-action="hold" aria-label="Hold piece" title="Hold piece">
+                <span>Hold</span>
+              </button>
+              <button type="button" data-action="hard" aria-label="Hard drop" title="Hard drop">
+                <span>Drop</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="info-rail" aria-label="Current run">
+        <section class="panel stats-panel" aria-labelledby="stats-heading">
+          <h2 id="stats-heading" class="panel-title">
+            <span class="section-mark cyan" aria-hidden="true"></span> Run stats
+          </h2>
+          <div class="score-display">
+            <p>Score</p>
+            <strong id="score">0</strong>
+          </div>
+          <dl class="run-stats">
+            <div>
+              <dt>Level</dt>
+              <dd id="level">1</dd>
+            </div>
+            <div>
+              <dt>Lines</dt>
+              <dd id="lines">0</dd>
+            </div>
+            <div>
+              <dt id="clock-label">Time</dt>
+              <dd id="clock">00:00</dd>
+            </div>
+            <div>
+              <dt>Combo</dt>
+              <dd id="combo">0</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="panel queue-panel" aria-labelledby="pieces-heading">
+          <h2 id="pieces-heading" class="panel-title">
+            <span class="section-mark" aria-hidden="true"></span> Pieces
+          </h2>
+          <div class="queue-layout">
+            <div class="piece-slot hold-slot">
+              <h3>Hold</h3>
+              <canvas id="hold-piece" role="img" aria-label="Hold is empty"></canvas>
+            </div>
+            <div class="piece-slot next-slot">
+              <h3>Up next</h3>
+              <div class="previews">
+                <canvas id="next-0" role="img" aria-label="Next piece"></canvas>
+                <canvas id="next-1" role="img" aria-label="Second in queue"></canvas>
+                <canvas id="next-2" role="img" aria-label="Third in queue"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel keyboard-panel" aria-labelledby="keyboard-heading">
+          <h2 id="keyboard-heading" class="panel-title">
+            <span class="section-mark pink" aria-hidden="true"></span> Keyboard
+          </h2>
+          <dl id="keyboard-guide" class="keyboard-guide"></dl>
+        </section>
+      </aside>
+      <output class="sr-only" aria-live="polite" id="announcer"></output>
+    </main>
+
+    <dialog id="settings-dialog" aria-labelledby="settings-heading">
+      <div class="dialog-heading">
+        <h2 id="settings-heading">Settings</h2>
+        <button class="close-dialog" type="button" aria-label="Close settings">×</button>
+      </div>
+      <div class="dialog-content">
+        <fieldset>
+          <legend>Display</legend>
+          <label class="setting-row"
+            >Theme
+            <select id="theme">
+              <option value="neon">Neon</option>
+              <option value="frost">Frost</option>
+              <option value="ember">Ember</option>
+            </select></label
+          >
+          <label class="setting-row">CRT scanlines <input type="checkbox" id="crt" /></label>
+          <label class="setting-row">Reduced motion <input type="checkbox" id="motion" /></label>
+        </fieldset>
+        <fieldset>
+          <legend>Audio</legend>
+          <label class="setting-row volume-row"
+            >Sound effects <input type="range" id="sfx" min="0" max="100" /><output
+              id="sfx-value"
+            ></output
+          ></label>
+          <label class="setting-row volume-row"
+            >Music <input type="range" id="music" min="0" max="100" /><output
+              id="music-value"
+            ></output
+          ></label>
+        </fieldset>
+        <fieldset>
+          <legend>Movement repeat</legend>
+          <label class="setting-row"
+            >Initial delay
+            <select id="delay">
+              <option value="95">Fast · 95 ms</option>
+              <option value="155">Standard · 155 ms</option>
+              <option value="230">Relaxed · 230 ms</option>
+            </select></label
+          >
+          <label class="setting-row"
+            >Horizontal repeat
+            <select id="interval">
+              <option value="25">Fast · 25 ms</option>
+              <option value="45">Standard · 45 ms</option>
+              <option value="75">Relaxed · 75 ms</option>
+            </select></label
+          >
+          <label class="setting-row"
+            >Soft-drop repeat
+            <select id="soft-interval">
+              <option value="20">Fast · 20 ms</option>
+              <option value="35">Standard · 35 ms</option>
+              <option value="65">Relaxed · 65 ms</option>
+            </select></label
+          >
+        </fieldset>
+        <fieldset>
+          <legend>Keyboard controls</legend>
+          <p id="binding-help">Select a control, then press the new key.</p>
+          <div id="binding-list"></div>
+          <p id="binding-status" aria-live="polite"></p>
+          <button id="key-reset" type="button" class="text-button">Reset keys</button>
+        </fieldset>
+        <p id="storage-status" role="status" hidden>
+          Local storage is unavailable. Changes apply for this tab.
+        </p>
+      </div>
+    </dialog>
+
+    <dialog id="records-dialog" aria-labelledby="statistics-heading">
+      <div class="dialog-heading">
+        <h2 id="statistics-heading">Statistics</h2>
+        <button class="close-dialog" type="button" aria-label="Close statistics">×</button>
+      </div>
+      <div class="dialog-content">
+        <p id="stats-mode"></p>
+        <dl id="full-records" class="full-records"></dl>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
 </html>
