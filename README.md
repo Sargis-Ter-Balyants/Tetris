@@ -105,4 +105,6 @@ The original checkout used Circus by Dan Roseman and Budmo Jiggler by Ray Larabi
 
 Run `npm run build` and serve `dist/` over HTTPS. `npm run preview` serves the production output locally. The checked-in Vercel configuration uses the Vite preset, `npm ci`, and the `dist` output. All required gameplay files are bundled and site routes use relative asset paths. Before public launch, put the approved canonical URL and an absolute share-image URL in the metadata. [Vercel’s Vite documentation](https://vercel.com/docs/frameworks/frontend/vite)
 
+For Git-connected Netlify sites, `netlify.toml` sets Node.js 22, runs `npm run build`, and publishes `dist`. For a manual Netlify upload, build locally and upload the `dist` folder. The generated `dist/index.html` loads the bundled JavaScript and CSS, with artwork available under `dist/brand/`. [Netlify’s Vite documentation](https://docs.netlify.com/build/frameworks/framework-setup-guides/vite/)
+
 An eventual AllMighties product listing can launch the approved static origin and use the checked-in brand image and screenshots. The [delivery report](docs/DELIVERY.md) lists the catalog fields and asset paths.
