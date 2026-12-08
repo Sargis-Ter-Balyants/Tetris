@@ -386,7 +386,8 @@ document.addEventListener('keydown', (event) => {
     return;
   if (
     (event.code === 'Space' || event.code === 'Enter') &&
-    event.target instanceof HTMLButtonElement
+    event.target instanceof Element &&
+    event.target.closest('button, a')
   )
     return;
   event.preventDefault();
@@ -398,6 +399,18 @@ document.addEventListener('keydown', (event) => {
 document.addEventListener('keyup', (event) => {
   advanceTo(performance.now());
   input.release(`key:${event.code}`);
+});
+
+element('allmighties-back').addEventListener('click', (event) => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const storageStatus = element('storage-status');
+  if (!storageStatus.hidden) persist();
+  const warning = !storageStatus.hidden
+    ? 'Your latest records or settings could not be saved. Return to AllMighties anyway?'
+    : game.status === 'playing' || game.status === 'paused'
+      ? 'Your current run will end. Return to AllMighties?'
+      : undefined;
+  if (warning && !window.confirm(warning)) event.preventDefault();
 });
 
 for (const button of deck) {

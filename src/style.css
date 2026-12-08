@@ -1416,3 +1416,95 @@ legend {
   transition-duration: 0s !important;
   animation-duration: 0s !important;
 }
+
+.allmighties-back {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 40px;
+  padding-inline: 6px;
+  border-radius: 8px;
+  color: #decaff;
+  text-decoration: none;
+}
+.allmighties-back:hover {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+.allmighties-back:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+.allmighties-back::before,
+.allmighties-back::after {
+  content: '';
+  display: block;
+  background: currentColor;
+  mask-repeat: no-repeat;
+}
+.allmighties-back::before {
+  width: 16px;
+  height: 16px;
+  clip-path: polygon(
+    13% 50%,
+    48% 15%,
+    57% 24%,
+    37% 44%,
+    87% 44%,
+    87% 56%,
+    37% 56%,
+    57% 76%,
+    48% 85%
+  );
+}
+.allmighties-back::after {
+  width: 96px;
+  height: 22px;
+  mask-image: url('/brand/allmighties.svg');
+  mask-size: 96px 22px;
+  mask-position: left center;
+}
+@media (max-width: 670px) {
+  .allmighties-back {
+    min-height: 44px;
+    padding-inline: 3px;
+    gap: 2px;
+  }
+  .allmighties-back::after {
+    width: 24px;
+    mask-size: 105px 24px;
+  }
+}
+@media (forced-colors: active) {
+  .allmighties-back::before,
+  .allmighties-back::after {
+    forced-color-adjust: none;
+    background: LinkText;
+  }
+}
+
+@media (max-width: 370px) {
+  .topbar {
+    padding-inline: max(7px, env(safe-area-inset-left)) max(7px, env(safe-area-inset-right));
+  }
+  .topbar-inner {
+    gap: 4px;
+  }
+  .brand {
+    gap: 4px;
+  }
+  .brand img {
+    width: 26px;
+    height: 26px;
+  }
+  .brand h1 {
+    font-size: 13px;
+  }
+  .toolbar {
+    gap: 3px;
+  }
+  .view-switch button {
+    padding-inline: 4px;
+  }
+}
